@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Azure Hotel</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <div>
+          <div class="logo-name">Grand Azure</div>
+          <div class="logo-tagline">Luxury Collection</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="rooms">Our Rooms</button>
+        <button class="nav-btn" data-tab="reservations">Reservations</button>
+      </nav>
+      <div class="header-right">
+        <span class="phone-number">+1 (800) 555-0199</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-eyebrow">Welcome to Luxury</div>
+      <h1 class="hero-title">Where Every Stay<br/>Becomes a Story</h1>
+      <p class="hero-subtitle">Experience unparalleled elegance at Grand Azure — your sanctuary above the clouds.</p>
+      <button class="btn-hero" onclick="scrollToRooms()">Explore Rooms</button>
+    </div>
+    <div class="hero-scroll">
+      <div class="scroll-dot"></div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar" id="statsBar">
+    <div class="stat-item">
+      <span class="stat-num" id="statRooms">6</span>
+      <span class="stat-label">Luxury Rooms</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num" id="statBookings">0</span>
+      <span class="stat-label">Total Bookings</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num" id="statConfirmed">0</span>
+      <span class="stat-label">Active Stays</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+      <span class="stat-num" id="statRevenue">$0</span>
+      <span class="stat-label">Revenue</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- ROOMS TAB -->
+    <section class="tab-section" id="tab-rooms">
+      <div class="section-header">
+        <div class="section-eyebrow">Accommodations</div>
+        <h2 class="section-title">Choose Your Sanctuary</h2>
+        <p class="section-sub">Each room is a masterpiece of design and comfort, crafted for the discerning traveler.</p>
+      </div>
+
+      <div class="filter-bar">
+        <button class="filter-btn active" data-filter="all">All Rooms</button>
+        <button class="filter-btn" data-filter="Classic">Classic</button>
+        <button class="filter-btn" data-filter="Deluxe">Deluxe</button>
+        <button class="filter-btn" data-filter="Suite">Suite</button>
+        <button class="filter-btn" data-filter="Villa">Villa</button>
+        <button class="filter-btn" data-filter="Penthouse">Penthouse</button>
+      </div>
+
+      <div class="rooms-grid" id="roomsGrid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- RESERVATIONS TAB -->
+    <section class="tab-section hidden" id="tab-reservations">
+      <div class="section-header">
+        <div class="section-eyebrow">Management</div>
+        <h2 class="section-title">Reservations Dashboard</h2>
+        <p class="section-sub">View and manage all guest reservations in real time.</p>
+      </div>
+
+      <div class="dashboard-stats" id="dashboardStats">
+        <div class="dash-card">
+          <div class="dash-icon">📋</div>
+          <div class="dash-num" id="dTotal">0</div>
+          <div class="dash-label">Total</div>
+        </div>
+        <div class="dash-card confirmed">
+          <div class="dash-icon">✅</div>
+          <div class="dash-num" id="dConfirmed">0</div>
+          <div class="dash-label">Confirmed</div>
+        </div>
+        <div class="dash-card cancelled">
+          <div class="dash-icon">❌</div>
+          <div class="dash-num" id="dCancelled">0</div>
+          <div class="dash-label">Cancelled</div>
+        </div>
+        <div class="dash-card revenue">
+          <div class="dash-icon">💰</div>
+          <div class="dash-num" id="dRevenue">$0</div>
+          <div class="dash-label">Revenue</div>
+        </div>
+      </div>
+
+      <div class="reservations-controls">
+        <input class="search-input" id="searchInput" type="text" placeholder="Search by guest name or booking ID…" />
+        <select class="filter-select" id="statusFilter">
+          <option value="all">All Statuses</option>
+          <option value="Confirmed">Confirmed</option>
+          <option value="Cancelled">Cancelled</option>
+        </select>
+        <button class="btn-refresh" onclick="loadReservations()">↻ Refresh</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="reservations-table">
+          <thead>
+            <tr>
+              <th>Booking ID</th>
+              <th>Guest</th>
+              <th>Room</th>
+              <th>Check-in</th>
+              <th>Check-out</th>
+              <th>Nights</th>
+              <th>Guests</th>
+              <th>Total</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="reservationsBody">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+        <div class="empty-state hidden" id="emptyState">
+          <div class="empty-icon">🏨</div>
+          <div class="empty-title">No reservations yet</div>
+          <div class="empty-sub">Book a room to see it appear here.</div>
+          <button class="btn-primary" onclick="switchTab('rooms')">Browse Rooms</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-icon">✦</span>
+        <span>Grand Azure Hotel</span>
+      </div>
+      <p class="footer-text">© 2026 Grand Azure Luxury Collection. All rights reserved.</p>
+      <p class="footer-text">1 Azure Boulevard, Miami, FL 33101 · +1 (800) 555-0199</p>
+    </div>
+  </footer>
+
+  <!-- BOOKING MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="closeModal(event)">
+    <div class="modal" id="bookingModal">
+      <button class="modal-close" onclick="closeBookingModal()">✕</button>
+      <div class="modal-header">
+        <div class="modal-room-icon" id="modalRoomIcon"></div>
+        <div>
+          <div class="modal-eyebrow">Reserve Your Stay</div>
+          <h3 class="modal-title" id="modalRoomName"></h3>
+          <div class="modal-price" id="modalRoomPrice"></div>
+        </div>
+      </div>
+      <form class="booking-form" id="bookingForm" onsubmit="submitBooking(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name *</label>
+            <input type="text" id="guestName" placeholder="John Doe" required />
+          </div>
+          <div class="form-group">
+            <label>Email Address *</label>
+            <input type="email" id="guestEmail" placeholder="john@example.com" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone Number *</label>
+            <input type="tel" id="guestPhone" placeholder="+1 (555) 000-0000" required />
+          </div>
+          <div class="form-group">
+            <label>Number of Guests *</label>
+            <input type="number" id="numGuests" min="1" max="10" value="1" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Check-in Date *</label>
+            <input type="date" id="checkIn" required />
+          </div>
+          <div class="form-group">
+            <label>Check-out Date *</label>
+            <input type="date" id="checkOut" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea id="specialRequests" rows="3" placeholder="Any special requests, dietary requirements, accessibility needs…"></textarea>
+        </div>
+        <div class="price-summary" id="priceSummary" style="display:none">
+          <div class="price-row">
+            <span id="priceBreakdown"></span>
+            <span class="price-total" id="priceTotal"></span>
+          </div>
+        </div>
+        <button type="submit" class="btn-book" id="btnSubmit">Confirm Reservation</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- SUCCESS TOAST -->
+  <div class="toast" id="toast">
+    <div class="toast-icon">✓</div>
+    <div class="toast-content">
+      <div class="toast-title" id="toastTitle">Booking Confirmed!</div>
+      <div class="toast-msg" id="toastMsg"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
